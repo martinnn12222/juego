@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Burbuja Explosiva</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial;
+    background: #e3f6ff;
+  }
+
+  #burbuja {
+    width: 40px;
+    height: 40px;
+    background: #ff4d4d;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  #mensaje {
+    font-size: 24px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h2>BURBUJA EXPLOSIVA</h2>
+<p id="mensaje">¡Revienta la burbuja antes de que explote!</p>
+<p id="puntaje">Puntaje: 0</p>
+
+<div id="burbuja"></div>
+
+<script>
+  var burbuja = document.getElementById("burbuja");
+  var mensaje = document.getElementById("mensaje");
+  var puntajeTxt = document.getElementById("puntaje");
+
+  var tamaño = 40;
+  var puntos = 0;
+
+  function moverBurbuja() {
+    tamaño = 40;
+    var x = Math.random() * (window.innerWidth - 60);
+    var y = Math.random() * (window.innerHeight - 60);
+    burbuja.style.left = x + "px";
+    burbuja.style.top = y + "px";
+  }
+
+  setInterval(function() {
+    tamaño += 6;
+    burbuja.style.width = tamaño + "px";
+    burbuja.style.height = tamaño + "px";
+
+    if (tamaño >= 140) {
+      mensaje.textContent = "La burbuja exploto";
+      puntos = Math.max(0, puntos - 1);
+      puntajeTxt.textContent = "Puntaje: " + puntos;
+      moverBurbuja();
+    }
+  }, 90);
+
+  burbuja.onclick = function() {
+    puntos++;
+    mensaje.textContent = "Burbuja reventada";
+    puntajeTxt.textContent = "Puntaje: " + puntos;
+    moverBurbuja();
+  };
+
+  moverBurbuja();
+</script>
+</body>
+</html>
+
+
